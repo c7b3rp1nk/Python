@@ -1,11 +1,13 @@
 import math
+from typing import Union
 
 
 def perfect_square(num: int) -> bool:
     """
-    Check if a number is perfect square number or not
-    :param num: the number to be checked
-    :return: True if number is square number, otherwise False
+    Check if a number is a perfect square.
+    
+    :param num: Number to check
+    :return: True if num is a perfect square, False otherwise
 
     >>> perfect_square(9)
     True
@@ -17,15 +19,25 @@ def perfect_square(num: int) -> bool:
     True
     >>> perfect_square(10)
     False
+    >>> perfect_square(-4)
+    False
+    >>> perfect_square(4.0)
+    False
     """
-    return math.sqrt(num) * math.sqrt(num) == num
+    if not isinstance(num, int) or num < 0:
+        return False
+    root = math.isqrt(num)
+    return root * root == num
 
 
 def perfect_square_binary_search(n: int) -> bool:
     """
-    Check if a number is perfect square using binary search.
-    Time complexity : O(Log(n))
+    Check if a number is a perfect square using binary search.
+    Time complexity: O(log(n))
     Space complexity: O(1)
+
+    :param n: Number to check
+    :return: True if n is a perfect square, False otherwise
 
     >>> perfect_square_binary_search(9)
     True
@@ -42,25 +54,20 @@ def perfect_square_binary_search(n: int) -> bool:
     >>> perfect_square_binary_search(1.1)
     False
     >>> perfect_square_binary_search("a")
-    Traceback (most recent call last):
-        ...
-    TypeError: '<=' not supported between instances of 'int' and 'str'
+    False
     >>> perfect_square_binary_search(None)
-    Traceback (most recent call last):
-        ...
-    TypeError: '<=' not supported between instances of 'int' and 'NoneType'
-    >>> perfect_square_binary_search([])
-    Traceback (most recent call last):
-        ...
-    TypeError: '<=' not supported between instances of 'int' and 'list'
+    False
     """
-    left = 0
-    right = n
+    if not isinstance(n, int) or n < 0:
+        return False
+
+    left, right = 0, n
     while left <= right:
         mid = (left + right) // 2
-        if mid**2 == n:
+        square = mid * mid
+        if square == n:
             return True
-        elif mid**2 > n:
+        elif square > n:
             right = mid - 1
         else:
             left = mid + 1
@@ -69,5 +76,4 @@ def perfect_square_binary_search(n: int) -> bool:
 
 if __name__ == "__main__":
     import doctest
-
     doctest.testmod()
